@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src 'self'; img-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#eff2e9"><title>PDF Diet — Compressor local</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23bef263'/%3E%3Cpath d='M12 16h24l12 12v20H12z' fill='%23262c20'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body><header><div class="wrap nav"><a class="brand" href="./" aria-label="PDF Diet, início"><i aria-hidden="true">≋</i> PDF Diet</a><span class="privacy"><b></b> Processamento local</span></div></header>
+<main class="wrap"><section class="hero"><div><h1>Seu PDF,<br><em>mais leve.</em></h1><p>Comprima seu arquivo para caber no e-mail ou no portal.<br class="wide"> Tudo acontece no seu navegador.</p></div>
+<div class="art" aria-hidden="true"><div class="paper back"></div><div class="paper front"><strong>PDF</strong><div class="eyes"></div><div class="smile"></div></div><div class="scale"><div class="dial">▼</div></div></div></section>
+<div class="layout"><section class="card input"><h2>Comprimir PDF</h2><div id="drop" class="drop">
+<span class="fileicon" aria-hidden="true">↑</span><strong id="filename">Arraste seu PDF aqui</strong><small id="detail">ou escolha um arquivo no dispositivo</small>
+<button type="button" id="pick">Selecionar PDF</button><input hidden type="file" id="file" accept=".pdf,application/pdf"></div>
+<div class="settings"><div><label for="goal">Meta de tamanho</label><small>Limite do e-mail ou formulário</small></div><div class="field"><input id="goal" type="number" min="0.001" step="any" value="5" inputmode="decimal"><span>MB</span></div></div>
+<label class="option"><input id="photos" type="checkbox"><span>Compactar também fotos JPEG<small>Pode reduzir a qualidade das fotos.</small></span></label>
+<button class="run" id="run" disabled>Comprimir PDF <span aria-hidden="true">→</span></button><p role="status" id="status"></p></section>
+<section class="card result"><h2>Medidor de gordura</h2><p class="sub">Peso do PDF em relação à sua meta</p>
+<div class="meter"><div class="track"></div><div id="needle" class="needle"></div><div class="hub"></div></div>
+<div id="reading" class="reading">—</div><small id="meterlabel" class="center">Aguardando arquivo</small>
+<dl><div><dt>Antes</dt><dd id="before">—</dd></div><div><dt>Depois</dt><dd id="after">—</dd></div><div><dt>Economia</dt><dd id="saved">—</dd></div></dl>
+<a hidden id="download" class="download">Baixar PDF ↓</a></section></div>
+<footer><span>PDF Diet</span><span>Seu arquivo fica neste dispositivo.</span></footer></main></body></html>
