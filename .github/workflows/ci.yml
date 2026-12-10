@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: ["20", "22"]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Testes (runner nativo do Node, zero dependências)
+        run: npm test
+
+      - name: Build reproduzível do compress.wasm
+        run: |
+          md5sum compress.wasm | tee /tmp/wasm-antes.md5
+          node build.mjs
+          md5sum -c /tmp/wasm-antes.md5
+
+      - name: Smoke test HTTP dos arquivos servidos
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 &
+          SRV=$!
+          trap "kill $SRV" EXIT
+          sleep 1
+          for f in index.html app.js worker.js style.css pdf-lib.min.js pako_deflate.min.js compress.wasm package.json README.md; do
+            curl -fsS -o /dev/null "http://127.0.0.1:8000/$f" || { echo "FALHOU: $f"; exit 1; }
+            echo "OK 200: $f"
+          done
