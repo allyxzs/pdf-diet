@@ -1,0 +1,1 @@
+{"description":"Compressor estático de PDF que roda todo no navegador (pdf-lib + pako + RunLength em WebAssembly).","license":"MIT","name":"pdf-diet","scripts":{"build":"node build.mjs","test":"node --test tests/*.test.cjs"},"type":"commonjs","version":"1.0.0"}

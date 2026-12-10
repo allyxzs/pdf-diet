@@ -1,4 +1,4 @@
-importScripts('vendor/pdf-lib.min.js', 'vendor/pako_deflate.min.js');
+importScripts('pdf-lib.min.js', 'pako_deflate.min.js');
 const {PDFDocument,PDFRawStream,PDFName,PDFDict} = PDFLib;
 const key = PDFName.of;
 const limit = 32 * 1024 * 1024;
@@ -51,7 +51,8 @@ self.onmessage = async ({data:{buffer,photos}}) => {
   const entries = doc.context.enumerateIndirectObjects();
   if(entries.some(([,obj]) => obj instanceof PDFDict && (obj.has(key('ByteRange')) || String(obj.get(key('Type'))) === '/Sig')))
     throw Error('Este documento contém assinatura digital. A regravação invalidaria a assinatura.');
-  const response = await fetch('engine/compress.wasm');
+  const response = await fetch('compress.wasm');
+  if (!response.ok) throw Error('Não foi possível carregar o codificador (compress.wasm).');
   const {instance} = await WebAssembly.instantiate(await response.arrayBuffer());
   for (const [index,[ref,obj]] of entries.entries()) {
     if (index % 32 === 0) postMessage({progress:Math.round(index/entries.length*90)});
@@ -85,6 +86,7 @@ self.onmessage = async ({data:{buffer,photos}}) => {
   let message = 'Não foi possível ler este PDF. Verifique se ele abre no seu leitor.';
   if (/encrypt/i.test(error.message)) message = 'Este PDF está protegido por senha. Selecione uma cópia desbloqueada.';
   if (/assinatura digital/.test(error.message)) message = error.message;
+  if (/^Não foi possível carregar/.test(error.message)) message = error.message;
   postMessage({error:message});
  }
 };
